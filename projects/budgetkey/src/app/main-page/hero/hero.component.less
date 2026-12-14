@@ -25,6 +25,13 @@
         align-items: center;
         justify-content: flex-start;
         overflow-y: hidden;
+        // It lies over what comes after the hero (see the margin above), the page's footer included on
+        // phones: only what's in it takes clicks, and only while it shows
+        pointer-events: none;
+
+        & > * {
+            pointer-events: auto;
+        }
 
         .subtitles {
             display: flex;
@@ -56,6 +63,10 @@
             width: 80vw;
             height: @chart-height;
             z-index: -1;
+
+            &.faded {
+                pointer-events: none;
+            }
             .mobile({
                 width: 100vw;
                 height: @chart-height-mobile;
