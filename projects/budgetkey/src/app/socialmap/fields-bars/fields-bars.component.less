@@ -1,0 +1,55 @@
+@import '../socialmap.less';
+
+:host {
+    display: block;
+    width: 100%;
+    padding: 24px 0;
+}
+
+.item {
+    display: flex;
+    flex-flow: row;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0 30px;
+}
+
+.field {
+    flex: 1 1 auto;
+    line-height: 30px;
+    color: @sm-purple;
+    .sm-font-text();
+    font-size: 14px;
+    font-weight: bold;
+}
+
+// The scale's axis runs through all the rows, the gaps between them included
+.bar-container {
+    flex: 0 0 60%;
+    border-right: solid 1px @sm-muted;
+    padding-bottom: 30px;
+}
+
+.item.last .bar-container {
+    padding-bottom: 0;
+}
+
+.bar {
+    display: inline-block;
+    line-height: 30px;
+    color: @sm-number;
+    .sm-font-display();
+    font-size: 14px;
+    background-color: @sm-orange-light;
+    padding-right: 10px;
+    white-space: nowrap;
+}
+
+.more {
+    margin-top: 30px;
+    text-align: center;
+
+    a {
+        .sm-button();
+    }
+}

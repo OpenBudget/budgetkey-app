@@ -1,0 +1,38 @@
+<app-container [showHeader]="true" [showSearchBar]="false">
+    <section class='hero'>
+        <h1><strong>הקול קורה: </strong>כל המידע על קולות קוראים לתמיכות ומכרזים ממשלתיים</h1>
+        <h2>{{ DESCRIPTION }}</h2>
+        <app-bk-search-bar class='search'
+            [searchTypes]='searchTypes'
+            [allowSubscribe]='true'
+            (submit)='search($event)'
+        ></app-bk-search-bar>
+        <h2>
+            <a routerLink='/socialmap' [queryParams]='{theme: globalSettings.themeId}'>למידע נוסף על ארגוני החברה האזרחית בקרו ב״מפה החברתית״</a>
+        </h2>
+        <div class='partners'>
+            <a href='http://migzar3.org.il/' target='_blank' rel='noopener' title='מנהיגות אזרחית'>
+                <img src='assets/socialmap/manhigut-ezrachit.png' alt='מנהיגות אזרחית'/>
+            </a>
+            <a href='https://www.hasadna.org.il' target='_blank' rel='noopener' title='הסדנא לידע ציבורי'>
+                <img class='hasadna' src='assets/socialmap/hasadna-logo-he-ar-en.png' alt=''/>
+                <span>הסדנא לידע ציבורי</span>
+            </a>
+        </div>
+        <div class='supporter'>
+            <p>
+                פיתוח הכלי נעשה בתמיכת
+                <a [href]='JOINT_URL' target='_blank' rel='noopener' title='מיזם ממשלה-חברה אזרחית'>״מיזם ממשלה-חברה אזרחית״</a>
+                - שותפות של ממשלת ישראל והמכון למנהיגות וממשל בג'וינט ישראל, ובשיתוף פעולה בתוכנית חברתית עם מגדל חברה לביטוח.
+            </p>
+            <div class='logos'>
+                <a href='https://www.migdal.co.il/' target='_blank' rel='noopener' title='מגדל'>
+                    <img src='assets/socialmap/logo-migdal.svg' alt='מגדל'/>
+                </a>
+                <a [href]='JOINT_URL' target='_blank' rel='noopener' title='מיזם ממשלה-חברה אזרחית'>
+                    <img src='assets/socialmap/logo-joint.png' alt='ג׳וינט ישראל'/>
+                </a>
+            </div>
+        </div>
+    </section>
+</app-container>

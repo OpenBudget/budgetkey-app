@@ -1,0 +1,40 @@
+@import '../socialmap.less';
+
+:host {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+
+.icon {
+    margin: 33px 33px 16px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.text {
+    margin: 0 16px 16px;
+    max-width: 196px;
+    color: @sm-text;
+    .sm-font-text();
+    font-size: 17px;
+    line-height: 28px;
+    text-align: center;
+}
+
+.mobile({
+    :host {
+        width: 100%;
+        flex-flow: row;
+    }
+    .icon {
+        margin: 16px;
+        height: 56px;
+        width: 56px;
+    }
+    .text {
+        max-width: none;
+        margin: 16px;
+        text-align: right;
+    }
+});

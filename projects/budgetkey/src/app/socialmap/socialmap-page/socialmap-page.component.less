@@ -1,0 +1,298 @@
+@import '../socialmap.less';
+
+@tab-overlap: 128px;
+
+// The hero: a darkened photo that changes every few seconds, with the question, the search box and
+// what the site is. On desktop the tab buttons sit on its bottom edge.
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh ~'-' @headerHeight);
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px (@tab-overlap + 40px);
+    background-color: black;
+    overflow: hidden;
+
+    .mobile({
+        min-height: 500px;
+        padding: 32px 16px 40px;
+    });
+}
+
+.backgrounds img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 750ms;
+
+    &.displayed {
+        opacity: 0.5;
+    }
+}
+
+.image-credit {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    margin: 13px 27px;
+    .sm-font-text();
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    color: white;
+    text-align: left;
+
+    &.displayed {
+        display: block;
+    }
+
+    .desktop({
+        // Clear of the tab buttons
+        bottom: @tab-overlap;
+    });
+
+    .mobile({
+        font-size: 10px;
+        margin: 8px 12px;
+    });
+}
+
+.hero-content {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+
+    h1 {
+        margin: 0 0 40px;
+        color: white;
+        .sm-font-display();
+        font-size: 48px;
+        font-weight: bold;
+        text-align: center;
+
+        .mobile({
+            font-size: 24px;
+            margin-bottom: 20px;
+        });
+    }
+
+    .search {
+        width: 100%;
+    }
+}
+
+.search-guide {
+    display: flex;
+    flex-flow: row;
+    align-self: flex-start;
+
+    img {
+        height: 45px;
+    }
+
+    .search-examples {
+        margin-top: 10px;
+        margin-right: 5px;
+        color: white;
+        .sm-font-text();
+        font-size: 18px;
+        letter-spacing: 0.48px;
+        line-height: 25px;
+    }
+
+    .tags {
+        display: flex;
+        flex-flow: row wrap;
+        gap: 4px;
+        margin-top: 4px;
+    }
+
+    .tag {
+        padding: 1px 6px;
+        border-radius: 5px;
+        background-color: #F2EFFA;
+        box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.05);
+        color: @sm-text;
+        text-decoration: none;
+
+        &:hover, &:focus {
+            background-color: white;
+            color: @sm-purple-dark;
+        }
+    }
+}
+
+.subtitle {
+    max-width: 800px;
+    margin: 40px 0 0;
+    .sm-font-text();
+    font-size: 18px;
+    color: white;
+    text-align: center;
+
+    .mobile({
+        font-size: 14px;
+        margin-top: 20px;
+    });
+}
+
+// Desktop: three cards on the hero's edge, and below them the chosen one's chart
+.tab-buttons {
+    width: 100%;
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: -@tab-overlap;
+    min-height: 2 * @tab-overlap;
+    position: relative;
+}
+
+.tab-button {
+    position: relative;
+    width: 232px;
+    height: 257px;
+    margin: 0 26px;
+    padding: 0;
+    border: 2px solid @sm-teal;
+    border-radius: 8px;
+    background-color: #FCFCFC;
+    box-shadow: 5px 8px 18px 0 rgba(0, 0, 0, 0.07);
+    opacity: 0.75;
+    cursor: pointer;
+    transition-property: margin, opacity, height, width;
+    transition-duration: 200ms;
+
+    &.active {
+        width: 252px;
+        height: 278px;
+        margin: 0 16px;
+        opacity: 1;
+
+        // An arrow down, at the chart
+        &::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -12px;
+            border: 12px solid transparent;
+            border-top-color: @sm-teal;
+            pointer-events: none;
+        }
+    }
+
+    &:hover, &:focus-visible {
+        opacity: 1;
+    }
+}
+
+.tab-contents {
+    width: 100%;
+    max-width: 1100px;
+    padding: 60px 16px 0;
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+
+.funders-chart {
+    width: 100%;
+}
+
+// Mobile: the same three, as an accordion
+.mobile-tabs {
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+}
+
+.mobile-tab {
+    display: flex;
+    flex-flow: column;
+    border-bottom: 1px solid #EFEFEF;
+
+    .more-info {
+        display: flex;
+        flex-flow: row;
+        justify-content: space-between;
+        align-items: center;
+        height: 56px;
+        width: 100%;
+        padding: 0 30px;
+        border: none;
+        border-top: 1px solid #EFEFEF;
+        background: white;
+        box-shadow: 0 -4px 8px -5px rgba(0, 0, 0, 0.08);
+        color: @sm-purple-dark;
+        .sm-font-text();
+        font-size: 20px;
+
+        i {
+            color: #FE8255;
+        }
+    }
+}
+
+.funders-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        display: flex;
+        flex-flow: row;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 22px 30px;
+    }
+
+    .funder {
+        color: @sm-purple-dark;
+        .sm-font-text();
+        font-size: 14px;
+    }
+
+    .amount {
+        color: @sm-number;
+        .sm-font-display();
+        font-size: 14px;
+        white-space: nowrap;
+    }
+}
+
+.disclaimer {
+    width: 100%;
+    margin: 60px 0;
+    padding: 0 10%;
+    color: @sm-muted;
+    .sm-font-display();
+    font-size: 14px;
+    text-align: left;
+
+    .mobile({
+        margin: 32px 0;
+        padding: 0 30px;
+        text-align: right;
+    });
+}
+
+.status {
+    margin: 40px 16px;
+    color: @sm-text;
+    font-size: 18px;
+    text-align: center;
+
+    &.loading {
+        min-height: 400px;
+    }
+}

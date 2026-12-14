@@ -711,7 +711,7 @@ export const DEFAULT_THEME: any={
       "title": "תרמו לנו"
     },
     {
-      "href": "https://socialmap.org.il",
+      "href": "/socialmap?theme=socialmap",
       "title": "המפה החברתית"
     },
     {

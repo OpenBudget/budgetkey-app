@@ -1,0 +1,109 @@
+<app-container [showHeader]="true" [showSearchBar]="false">
+    <section class='hero'>
+        <div class='backgrounds' aria-hidden='true'>
+            @for (bg of BACKGROUNDS; track bg.src; let i = $index) {
+                @if (i === 0 || backgroundsLoaded()) {
+                    <img [src]='bg.src' alt='' [class.displayed]='background() === i'/>
+                }
+            }
+        </div>
+        @for (bg of BACKGROUNDS; track bg.src; let i = $index) {
+            <p class='image-credit' [class.displayed]='background() === i'>
+                @for (line of bg.credit; track $index) {
+                    {{ line }}<br/>
+                }
+            </p>
+        }
+        <div class='hero-content'>
+            <h1>אז מה קורה במגזר השלישי?!</h1>
+            <app-bk-search-bar class='search'
+                [searchTerm]='initialQuery'
+                [allowSubscribe]='true'
+                (search)='updateTerm($event)'
+                (submit)='search($event)'
+            ></app-bk-search-bar>
+            <div class='search-guide layout-desktop'>
+                <img src='assets/socialmap/down-left-arrow.svg' alt=''/>
+                <div class='search-examples'>
+                    <div>חיפושים לדוגמה</div>
+                    <div class='tags'>
+                        @for (example of EXAMPLES; track example) {
+                            <a class='tag' routerLink='/s' [queryParams]='{q: example, dd: "all", theme: globalSettings.themeId}'>{{ example }}</a>
+                        }
+                    </div>
+                </div>
+            </div>
+            <p class='subtitle'>
+                <strong>״המפה החברתית״</strong>
+                הינו מיזם חדשני ליצירת בסיס נתונים ראשון מסוגו, המאפשר לציבור הרחב לקבל תמונה רחבה ומקיפה
+                על הארגונים והעמותות הפועלים בישראל ועל מידת המעורבות והתמיכה הממשלתית בפעילותם
+            </p>
+        </div>
+    </section>
+
+    <div class='tab-buttons layout-desktop' role='tablist'>
+        @for (tab of TABS; track tab) {
+            <button class='tab-button' role='tab' [class.active]='active() === tab' [attr.aria-selected]='active() === tab'
+                    (click)='active.set(tab)'>
+                @if (data) {
+                    <app-socialmap-stat-anchor [kind]='tab' [details]='data.details'></app-socialmap-stat-anchor>
+                }
+            </button>
+        }
+    </div>
+
+    @if (data) {
+        <div class='tab-contents layout-desktop' role='tabpanel'>
+            @switch (active()) {
+                @case ('flag') {
+                    <app-socialmap-districts-map [totals]='data.details.district_totals'></app-socialmap-districts-map>
+                }
+                @case ('hadash') {
+                    <app-socialmap-fields-bubbles [stats]='data.details.foa_stats'></app-socialmap-fields-bubbles>
+                }
+                @case ('coins') {
+                    <app-chart-adamkey class='funders-chart' [data]='data.charts[0].chart'></app-chart-adamkey>
+                }
+            }
+        </div>
+
+        <div class='mobile-tabs layout-mobile'>
+            @for (tab of MOBILE_TABS; track tab) {
+                <section class='mobile-tab'>
+                    <app-socialmap-stat-anchor [kind]='tab' [details]='data.details'></app-socialmap-stat-anchor>
+                    <button class='more-info' (click)='toggle(tab)' [attr.aria-expanded]='isOpen(tab)'>
+                        <span>מידע נוסף</span>
+                        <i class='glyphicon' [class.glyphicon-chevron-left]='!isOpen(tab)' [class.glyphicon-chevron-down]='isOpen(tab)' aria-hidden='true'></i>
+                    </button>
+                    @if (isOpen(tab)) {
+                        @switch (tab) {
+                            @case ('flag') {
+                                <app-socialmap-districts-map [totals]='data.details.district_totals' [showMap]='false'></app-socialmap-districts-map>
+                            }
+                            @case ('hadash') {
+                                <app-socialmap-fields-bars [stats]='data.details.foa_stats'></app-socialmap-fields-bars>
+                            }
+                            @case ('coins') {
+                                <ul class='funders-list'>
+                                    @for (funder of data.charts[0].chart.values; track funder.label) {
+                                        <li><span class='funder'>{{ funder.label }}</span><span class='amount'>{{ funder.amount_fmt }}</span></li>
+                                    }
+                                </ul>
+                            }
+                        }
+                    }
+                </section>
+            }
+        </div>
+
+        <p class='disclaimer'>
+            הנתונים מבוססים על שנת הדיווח האחרונה של
+            <span [bkTooltip]='ACTIVE_ORG_TOOLTIP'>הארגונים הפעילים</span>
+            ולכן מוצגים לצורך הבנת סדרי הגודל
+        </p>
+    } @else if (failed) {
+        <p class='status'>לא הצלחנו לטעון את הנתונים. נסו לרענן את העמוד, או חפשו ישירות בארגונים.</p>
+    } @else {
+        <p class='status loading' aria-hidden='true'></p>
+    }
+</app-container>
