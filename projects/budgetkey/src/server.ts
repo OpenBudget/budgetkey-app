@@ -90,6 +90,13 @@ app.get('/.well-known/mcp', (_req, res) => sendMcpDiscoveryJson(res, MCP_MANIFES
 app.get('/.well-known/mcp/server-card.json', (_req, res) => sendMcpDiscoveryJson(res, MCP_SERVER_CARD));
 app.get('/.well-known/mcp-server', (_req, res) => sendMcpDiscoveryJson(res, MCP_SERVER_IETF));
 
+// The build's own files have a hash of their contents in their name (chunk-ABCD1234.js, media/…), so a
+// file by that name never changes: they're kept for as long as can be. Pages are always checked for a
+// newer version, since each version of the site points at its own files.
+const HASHED_FILE = /(^|\/)(chunk|main|polyfills|styles|scripts)-[A-Z0-9]{8}\.(js|css)$|\/media\//;
+const IMMUTABLE = 'public, max-age=31536000, immutable';
+const ALWAYS_CHECK = 'no-cache';
+
 /**
  * Serve static files from /browser
  */
@@ -97,11 +104,24 @@ app.get(
   '*.*',
   express.static(browserDistFolder, {
     maxAge: '1h',
-    index: 'index.html'
+    index: 'index.html',
+    setHeaders: (res, path) => {
+      if (HASHED_FILE.test(path)) {
+        res.setHeader('Cache-Control', IMMUTABLE);
+      } else if (path.endsWith('.html')) {
+        res.setHeader('Cache-Control', ALWAYS_CHECK);
+      }
+    },
   }),
 );
 
-app.get('*.*', (_req, res) => res.sendStatus(404));
+// A file that isn't here may be here soon, or on another server: while a new version is deployed, the old
+// and new run side by side, and a page from one asks for its files from either. Nobody keeps this answer,
+// so the file is found once it is (a 404 that the CDN kept would break the new version's pages for hours).
+app.get('*.*', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.sendStatus(404);
+});
 
 /**
  * Handle all other requests by rendering the Angular application.
@@ -138,6 +158,7 @@ app.get('*', (req, res, next) => {
     .then((html) => {
       console.log(`${new Date().toISOString()} | ${res.statusCode} | OK | ${req.url} | ${user_agent}`);
       if (html) {
+        res.setHeader('Cache-Control', ALWAYS_CHECK);
         return res.send(html);
       }
       return '';
