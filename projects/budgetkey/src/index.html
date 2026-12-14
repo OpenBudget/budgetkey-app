@@ -63,7 +63,27 @@
         "logo": "https://next.obudget.org/assets/img/og.png"
       }
     </script>
-  
+
+  <!-- After a deploy, a page can ask for a file of a version that's no longer, or not yet, served:
+       load it once more, for the current version's files (see app/version-reload.ts) -->
+  <script>
+    window.addEventListener('error', function (e) {
+      var el = e.target;
+      var url = el && (el.tagName === 'SCRIPT' ? el.src : el.tagName === 'LINK' ? el.href : '');
+      if (!url || url.indexOf(location.origin + '/') !== 0 || !/\/(chunk|main|polyfills|styles)-[A-Z0-9]+\.(js|css)$/.test(url)) {
+        return;
+      }
+      try {
+        if (Date.now() - (Number(sessionStorage.getItem('bk-version-reload')) || 0) < 30000) {
+          return;
+        }
+        sessionStorage.setItem('bk-version-reload', String(Date.now()));
+      } catch (err) {
+        return;
+      }
+      location.reload();
+    }, true);
+  </script>
 </head>
 <body>
   <app-root></app-root>
