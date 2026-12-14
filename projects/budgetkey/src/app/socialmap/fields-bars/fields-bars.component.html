@@ -1,0 +1,13 @@
+@for (item of stats.items; track item.label) {
+    <div class='item' [class.last]='$last'>
+        <a class='field' [routerLink]='activityReportPath(item.label)' [queryParams]='{theme: globalSettings.themeId}'>{{ item.label }}</a>
+        <div class='bar-container'>
+            <span class='bar' [style.width]='(100 * item.num / max) + "%"'>{{ item.num.toLocaleString('en-US') }}</span>
+        </div>
+    </div>
+}
+<div class='more'>
+    <a routerLink='/s' [queryParams]='{theme: globalSettings.themeId, dd: MORE_FIELDS_QUERY.dd, q: MORE_FIELDS_QUERY.q}'>
+        חפשו ארגונים פעילים בתחומים נוספים
+    </a>
+</div>

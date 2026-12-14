@@ -1,0 +1,38 @@
+@import '../../common.less';
+
+// The social map's colours and typefaces
+@sm-purple: #734DE5;
+@sm-purple-dark: #5A32D1;
+@sm-purple-light: #F3EFFA;
+@sm-teal: #71DECF;
+@sm-orange: #F57445;
+@sm-orange-light: #FFCAB6;
+@sm-text: #4A4A4A;
+@sm-number: #3E4E59;
+@sm-muted: #B7B7B7;
+
+.sm-font-text {
+    font-family: 'Abraham TRIAL', sans-serif;
+}
+
+.sm-font-display {
+    font-family: 'Miriam Libre', sans-serif;
+}
+
+.sm-button {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background-color: @sm-purple;
+    color: white;
+    .sm-font-display();
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+
+    &:hover, &:focus {
+        background-color: @sm-purple-dark;
+        color: white;
+        text-decoration: none;
+    }
+}

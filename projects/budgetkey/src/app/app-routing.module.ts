@@ -11,6 +11,7 @@ const routes: Routes = [
   { path: 'l', loadChildren: () => import('./list-page/list-page.module').then(m => m.ListPageModule) },
   { path: 'comptroller', loadChildren: () => import('./comptroller/comptroller.module').then(m => m.ComptrollerModule) },
   { path: 'dashboards', loadChildren: () => import('./dashboards/dashboards.module').then(m => m.DashboardsModule) },
+  { path: 'socialmap', loadChildren: () => import('./socialmap/socialmap.module').then(m => m.SocialmapModule) },
   { path: 'not-found', component: PageNotFoundComponent },
   { path: '**', pathMatch: 'full', component: PageNotFoundComponent },
 ];

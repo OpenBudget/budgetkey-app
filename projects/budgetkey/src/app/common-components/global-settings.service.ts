@@ -6,7 +6,11 @@ import { Observable, ReplaySubject, distinctUntilChanged, from, map, switchMap }
 import { PlatformService } from './platform.service';
 import { DEFAULT_THEME } from './theme.budgetkey.he';
 
-const CACHE: any = {};
+// Themes the server reads from the build rather than over HTTP (see fetchTheme)
+const BUILT_IN_THEMES: {[key: string]: () => Promise<any>} = {
+  'budgetkey.he': () => import('../../assets/themes/theme.budgetkey.he.json'),
+  'socialmap.he': () => import('../../assets/themes/theme.socialmap.he.json'),
+};
 
 @Injectable()
 export class GlobalSettingsService {
@@ -21,10 +25,12 @@ export class GlobalSettingsService {
   theme: any = DEFAULT_THEME;
 
   init(component: any, route: ActivatedRoute) {
+    // A page can have a theme of its own (in its route's data), for when it's opened without one in the URL
+    const routeTheme = route.snapshot?.data?.['theme'];
     route.queryParams.pipe(
       untilDestroyed(component),
       map((params: any) => {
-          const themeId = params.theme || 'budgetkey';
+          const themeId = params.theme || routeTheme || 'budgetkey';
           const lang = params.lang || 'he';
           return {themeId, lang};
       }),
@@ -32,7 +38,7 @@ export class GlobalSettingsService {
           return a.themeId === b.themeId && a.lang === b.lang;
       }),
       switchMap(({themeId, lang}) => {
-          return this.ps.cachedRequest(`theme.${themeId}`, this.fetchTheme(themeId, lang)).pipe(
+          return this.ps.cachedRequest(`theme.${themeId}.${lang}`, this.fetchTheme(themeId, lang)).pipe(
               map((theme: any) => {
                   return {theme, themeId, lang};
               })
@@ -52,14 +58,16 @@ export class GlobalSettingsService {
     });
   }
 
-  // On the server the default theme comes from the build, not over HTTP: when the pages are
+  // On the server the default theme (and the theme of pages that have one of their own, like
+  // /socialmap) comes from the build, not over HTTP: when the pages are
   // prerendered at build time there's no server to fetch it from, and a page without its theme
   // renders empty, with the site's generic title and share tags. The browser never loads this chunk.
   // Unlike an HTTP request, the import isn't something the server waits for on its own, so it's
   // registered as a pending task; otherwise the page would be sent before the theme arrives.
   private fetchTheme(themeId: string, lang: string): Observable<any> {
-    if (this.ps.server() && themeId === 'budgetkey' && lang === 'he') {
-      return from(this.pendingTasks.run(() => import('../../assets/themes/theme.budgetkey.he.json').then((m) => m.default)));
+    const builtIn = BUILT_IN_THEMES[`${themeId}.${lang}`];
+    if (this.ps.server() && builtIn) {
+      return from(this.pendingTasks.run(() => builtIn().then((m) => m.default)));
     }
     return this.http.get(this.ps.BASE + `/assets/themes/theme.${themeId}.${lang}.json`);
   }

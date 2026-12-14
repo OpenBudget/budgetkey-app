@@ -1,0 +1,20 @@
+<img class='icon' [src]='"assets/socialmap/icon-" + kind + ".svg"' alt=''/>
+<div class='text'>
+    @switch (kind) {
+        @case ('flag') {
+            ארגוני המגזר השלישי מדווחים על
+            <span [bkTooltip]='ACTIVE_ORG_TOOLTIP'>פעילות</span>
+            ב-<strong>{{ num(details.total_active_cities) }}</strong> ישובים בשלוש השנים האחרונות
+        }
+        @case ('hadash') {
+            <strong>{{ num(details.total_active_orgs) }}</strong> ארגונים
+            <span [bkTooltip]='ACTIVE_ORG_TOOLTIP'>פעילים</span>
+            בישראל ב-{{ num(details.total_active_foas) }} תחומים בשלוש השנים האחרונות
+        }
+        @case ('coins') {
+            בשלוש השנים האחרונות דווחו
+            <strong>{{ num(details.total_received) }} ₪</strong>
+            העברות מכספי ממשלה לארגונים
+        }
+    }
+</div>

@@ -1,7 +1,7 @@
 {
   "BUDGETKEY_NG2_COMPONENTS_THEME": {
     "themeId": "socialmap",
-    "siteUrl": "https://socialmap.org.il",
+    "siteUrl": "/socialmap?theme=socialmap",
     "siteLogo": "socialmap.svg",
     "siteName": "המפה החברתית",
     "disableAuth": false,
@@ -315,21 +315,21 @@
     ],
     "headerLinks": [
       {
-        "href": "https://next.obudget.org/about/?theme=socialmap",
+        "href": "/about?theme=socialmap",
         "title": "מי אנחנו"
       }
     ],
     "footerLinks": [
       {
-        "href": "https://next.obudget.org/about?theme=socialmap",
+        "href": "/about?theme=socialmap",
         "title": "אודות"
       },
       {
-        "href": "https://next.obudget.org/about?theme=socialmap#team",
+        "href": "/about?theme=socialmap#team",
         "title": "הצוות"
       },
       {
-        "href": "https://next.obudget.org/about?theme=socialmap#privacy",
+        "href": "/about?theme=socialmap#privacy",
         "title": "מדיניות פרטיות"
       },
       {

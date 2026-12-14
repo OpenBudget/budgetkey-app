@@ -1,0 +1,107 @@
+@import '../socialmap.less';
+
+:host {
+    display: flex;
+    flex-flow: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.district-list {
+    flex: 1 1 50%;
+    max-width: 560px;
+    border: 1px solid #EEEEEE;
+    border-radius: 4px;
+    background-color: white;
+    box-shadow: 0 2px 10px 0 rgba(0, 0, 0, 0.1);
+
+    .district {
+        padding: 15px;
+        margin: 10px;
+
+        &:hover, &:focus-within {
+            background-color: @sm-purple-light;
+
+            .name, .amount {
+                font-weight: bold;
+            }
+        }
+    }
+
+    .headline {
+        display: flex;
+        flex-flow: row;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 10px;
+    }
+
+    .name {
+        color: @sm-text;
+        .sm-font-text();
+        font-size: 14px;
+
+        a {
+            color: @sm-purple-dark;
+        }
+    }
+
+    .amount {
+        color: @sm-number;
+        .sm-font-display();
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .foas {
+        color: #999;
+        .sm-font-text();
+        font-size: 14px;
+        line-height: 18px;
+    }
+}
+
+// The map is a picture, and over it the districts that light up; they multiply with the picture's
+// borders and labels, so those still show through a highlighted district
+.map {
+    flex: 1 1 50%;
+    max-width: 400px;
+    position: relative;
+
+    img {
+        display: block;
+        width: 100%;
+    }
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        mix-blend-mode: multiply;
+    }
+
+    .district-path {
+        fill: transparent;
+        transition: fill 150ms;
+
+        &.active {
+            fill: @sm-purple-dark;
+        }
+    }
+}
+
+.mobile({
+    :host {
+        flex-flow: column;
+        align-items: stretch;
+    }
+
+    .district-list {
+        max-width: none;
+        border: none;
+        box-shadow: none;
+    }
+});

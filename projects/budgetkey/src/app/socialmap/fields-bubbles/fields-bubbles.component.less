@@ -1,0 +1,60 @@
+@import '../socialmap.less';
+
+:host {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    width: 100%;
+}
+
+.bubble-chart {
+    position: relative;
+    width: 100%;
+    max-width: 1024px;
+    margin-bottom: 20px;
+
+    svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .dot {
+        fill: black;
+    }
+
+    .leader {
+        stroke: black;
+        fill: none;
+    }
+
+    .bubble {
+        fill: @sm-orange;
+        cursor: pointer;
+        transition: opacity 150ms;
+
+        &:hover {
+            opacity: 0.85;
+        }
+    }
+
+    .label {
+        position: absolute;
+        white-space: nowrap;
+        .sm-font-text();
+        font-size: 14px;
+        line-height: 22px;
+        color: @sm-text;
+
+        .count {
+            color: @sm-purple;
+            font-size: 16px;
+        }
+    }
+}
+
+.more {
+    .sm-button();
+    font-size: 18px;
+    padding: 10px 24px;
+}
