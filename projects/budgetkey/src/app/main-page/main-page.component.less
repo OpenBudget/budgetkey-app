@@ -56,7 +56,12 @@
   
   // Same size as the budget explanation's bubbles just above
   .footer {
+    // The hero overlaps this by its chart's height (see hero.component.less). This is at least as tall,
+    // so the hero ends within the page, and never lies over the site's footer below (which happens on
+    // phones, where these bubbles are shorter than the overlap)
+    min-height: 50vh;
     .mobile({
+      min-height: 45vh;
       ::ng-deep div.speech-bubble {
         font-size: 15px;
         margin-bottom: 0.4em;
