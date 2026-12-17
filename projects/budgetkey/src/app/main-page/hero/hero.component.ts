@@ -9,7 +9,7 @@ import { __T as __ } from '../main-page.component';
 import { sum as d3Sum, max as d3Max } from 'd3-array';
 import { easeExpOut, easePolyInOut } from 'd3-ease';
 import { bubbles } from '../bubbles';
-import { animationFrameScheduler, debounceTime, fromEvent } from 'rxjs';
+import { animationFrameScheduler, auditTime, fromEvent } from 'rxjs';
 import { WindowService } from '../../common-components/window.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { PlatformService } from '../../common-components/platform.service';
@@ -32,6 +32,8 @@ const CHART_DIMENSIONS = {
 const MOBILE_MAX_TITLE = 28;
 const MOBILE_THRESHOLD = 1000;  // Same as @mobile-threshold in common.less
 const EDUCATION_TARGET = '0020670142';
+// How much of the hero is scrolled past, once it fills the screen, before the dialog starts
+const HERO_LEAD = 0.05;
 
 function tweenie(t: number) {
   t = Math.abs(t - 0.5);
@@ -77,6 +79,10 @@ class TransitionStep implements Mutator {
     return this._duration;
   }
 
+  contains(t: number) {
+    return t >= this.start && t <= this.stop;
+  }
+
   setRange(start: number, stop: number) {
     this.start = start;
     this.stop = stop;
@@ -108,16 +114,26 @@ class TransitionSteps extends BaseMutator {
     super();
     const totalLength = d3Sum(_steps, (s) => s.duration());
     let ofs = 0;
-    for (const step of _steps) {
-      step.setRange(ofs / totalLength, (ofs + step.duration()) / totalLength);
+    _steps.forEach((step, i) => {
+      // The last step ends at exactly 1, whatever the rounding, so the end of the scroll reaches it
+      const stop = i === _steps.length - 1 ? 1 : (ofs + step.duration()) / totalLength;
+      step.setRange(ofs / totalLength, stop);
       ofs += step.duration();
-    }
+    });
     this.duration_ = totalLength;
   }
 
   override mutate(hero: HeroComponent, t: number): void {
+    // The steps being left first, so that the one being entered has the last word (also when scrolling back)
     for (const s of this._steps) {
-      s.mutate(hero, t);
+      if (!s.contains(t)) {
+        s.mutate(hero, t);
+      }
+    }
+    for (const s of this._steps) {
+      if (s.contains(t)) {
+        s.mutate(hero, t);
+      }
     }
   }
 }
@@ -142,29 +158,29 @@ class HiglightText extends BaseMutator {
 }
 
 class ShowDialogBit extends BaseMutator {
-  constructor(private bit: DialogBit, private accumulate?: boolean) {
+  // duration: how long, in lines, it takes of the scroll - by default, a line for each of the bit's lines
+  constructor(private bit: DialogBit, private accumulate?: boolean, duration?: number) {
     super();
-    this.duration_ = bit.adders.length + 1;
+    this.duration_ = duration ?? bit.adders.length + 1;
   }
 
   override mutate(hero: HeroComponent, t: number): void {
-    if (t < 1) {
-
-      const tt = Math.floor(t * this.duration_);
-      const tofs = t * this.duration_ - tt;
-      hero.dialogLines =
-        this.bit.start
-          .slice(tt)
-          .concat(this.bit.adders.slice(tt - 7 < 0 ? 0 : tt - 7, tt));
-      for (const dl of hero.dialogLines) {
-        dl.last = false;
-      }
-      hero.dialogLines[hero.dialogLines.length - 1].last = true;
-      if (this.accumulate) {
-        hero.dialogOfs = 0;
-      } else {
-        hero.dialogOfs = tofs * 59.0;
-      }
+    // Past the end, the bit stays complete (the last one is reached at the very end of the scroll)
+    t = Math.min(t, 1 - 1e-9);
+    const tt = Math.floor(t * this.duration_);
+    const tofs = t * this.duration_ - tt;
+    hero.dialogLines =
+      this.bit.start
+        .slice(tt)
+        .concat(this.bit.adders.slice(tt - 7 < 0 ? 0 : tt - 7, tt));
+    for (const dl of hero.dialogLines) {
+      dl.last = false;
+    }
+    hero.dialogLines[hero.dialogLines.length - 1].last = true;
+    if (this.accumulate) {
+      hero.dialogOfs = 0;
+    } else {
+      hero.dialogOfs = tofs * 59.0;
     }
   }
 }
@@ -696,9 +712,16 @@ export class HeroComponent implements AfterViewInit {
         new ShowDialogBit(dialogBits[++dialogBit]),
         new UpdateMushonkey(chartIdx),
       ]),
+      // 'וואו, יש כאן המון דברים!' ... 'ככל שהסעיף יותר מפורט, המספר יותר ארוך'
+      new TransitionStep([
+        new ShowDialogBit(dialogBits[++dialogBit]),
+        new UpdateMushonkey(chartIdx),
+      ]),
+      // 'סבבה' ... 'מה זה ״פעילויות ופרוייקטים״?' ... 'שאלת שאלה' (dive) 'והנה התשובה' (its chart)
       new TransitionStep([
         new ShowDialogBit(dialogBits[++dialogBit]),
         new TransitionSteps([
+          new TransitionStep([ new UpdateMushonkey(chartIdx), new Filler(3) ]),
           new TransitionStep([
             new UpdateMushonkey(chartIdx),
             new ConnectorToSublevel('expenses', 0, true),
@@ -711,18 +734,25 @@ export class HeroComponent implements AfterViewInit {
           ]),
         ])
       ]),
+      // 'התקציב הזה באמת מאוד מפורט' ... 'ואז מעבירים כסף מתכנית אחת לאחרת.'
       new TransitionStep([
         new ShowDialogBit(dialogBits[++dialogBit]),
         new UpdateMushonkey(chartIdx),
       ]),
+      // 'זה קורה הרבה?' ...
       new TransitionStep([
         new ShowDialogBit(dialogBits[++dialogBit]),
         new UpdateMushonkey(chartIdx),
       ]),
+      // 'לא יאומן', 'שנבדוק מה קורה בתוך ״תמיכה בתנועות נוער״?'
+      new TransitionStep([
+        new ShowDialogBit(dialogBits[++dialogBit]),
+        new UpdateMushonkey(chartIdx),
+      ]),
+      // 'קדימה!' (dive) 'תקציב התמיכה בתנועות נוער' (its chart) ... 'הגענו!'
       new TransitionStep([
         new ShowDialogBit(dialogBits[++dialogBit]),
         new TransitionSteps([
-          new TransitionStep([ new UpdateMushonkey(chartIdx), new Filler(3) ]),
           new TransitionStep([
             new UpdateMushonkey(chartIdx),
             new ConnectorToSublevel('expenses', 3, true),
@@ -733,16 +763,10 @@ export class HeroComponent implements AfterViewInit {
             new UpdateMushonkey(++chartIdx),
             new ConnectorToSublevel('income', 0, false),
           ]),
+          new TransitionStep([ new UpdateMushonkey(chartIdx), new Filler(2) ]),
         ])
       ]),
-      new TransitionStep([
-        new UpdateMushonkey(chartIdx),
-        new ShowDialogBit(dialogBits[++dialogBit]),
-      ]),
-      new TransitionStep([
-        new UpdateMushonkey(chartIdx),
-        new ShowDialogBit(dialogBits[++dialogBit]),
-      ]),
+      // 'לאן?' ... 'שנקראת גם תקנה תקציבית'
       new TransitionStep([
         new UpdateMushonkey(chartIdx),
         new ShowDialogBit(dialogBits[++dialogBit]),
@@ -751,19 +775,22 @@ export class HeroComponent implements AfterViewInit {
         new UpdateMushonkey(chartIdx),
         new ChartIntroduce(false),
       ]),
+      // 'אז מה קורה עם הכסף מכאן?' ...
       new TransitionStep([
         new ChartShow(0.01),
         new ShowDialogBit(dialogBits[++dialogBit], true),
       ]),
+      // 'נראה לי שהבנתי את הרוב' ... 'בהצלחה!!!'
       new TransitionStep([
         new ShowDialogBit(dialogBits[++dialogBit], true),
+      ]),
+      // 'תודה! אלה היו חמש דקות ששינו את חיי' - takes no scroll, so it shows just as the footer's bubbles come up to meet it
+      new TransitionStep([
+        new ShowDialogBit(dialogBits[++dialogBit], true, 0.001),
       ]),
     ]);
 
     this.scroller.subscribe((progress: number) => {
-      progress = 1.18 * progress - 0.06;
-      progress = progress < 0 ? 0 : progress;
-      progress = progress > 1 ? 1 : progress;
       this.ts.mutate(this, progress);
     });
   }
@@ -774,24 +801,24 @@ export class HeroComponent implements AfterViewInit {
       if (el) {
         fromEvent(el, 'scroll').pipe(
           untilDestroyed(this),
-          debounceTime(16, animationFrameScheduler),
+          // Once a frame, with the latest position. (A debounce only fired once scrolling paused, as scroll events
+          // come more often than its 16ms on most screens, so the bubbles came in bunches)
+          auditTime(0, animationFrameScheduler),
         ).subscribe((event: Event) => {
           const el = this.heroElement.nativeElement;
           const rect = el.getBoundingClientRect();
-          const rectTop = rect.top;
-          const offsetHeight = el.scrollHeight;
+          const viewportHeight = this.window._?.innerHeight || 0;
           // The footer overlaps the hero's bottom by the chart's height - fade out during the chart-height of scrolling before it shows
           const chartHeight = this.mushonkeyComponentWrapper.nativeElement.offsetHeight || 1;
-          const fade = (rect.bottom - (this.window._?.innerHeight || 0) - chartHeight) / chartHeight;
+          const fade = (rect.bottom - viewportHeight - chartHeight) / chartHeight;
           this.chartFade = Math.max(0, Math.min(1, fade));
-          if ((rectTop < 0) && (rectTop > -offsetHeight)) {
-            const progress = -1 * rectTop / offsetHeight;
-            this.scroller.emit(progress);
-          } else if (rectTop > 0) {
-            this.scroller.emit(0);
-          } else {
-            this.scroller.emit(1);
-          }
+          // The dialog runs while the hero's sticky screen is pinned: it starts a little after the hero's top reaches the
+          // top of the screen, and ends as its bottom reaches the bottom, which is when the footer's bubbles come up to
+          // meet the dialog's last one - on any screen height
+          const lead = HERO_LEAD * rect.height;
+          const length = rect.height - viewportHeight - lead;
+          const progress = length > 0 ? (-rect.top - lead) / length : 0;
+          this.scroller.emit(Math.max(0, Math.min(1, progress)));
         });
       }
     });
