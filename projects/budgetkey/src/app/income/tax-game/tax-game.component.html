@@ -1,0 +1,113 @@
+<div style="text-align: center; font-size: 2rem;">
+  <p class="title" style="font-size: 2.5rem;">
+    ברוכים הבאים למשחק המסים!
+  </p>
+  <p>
+    משחק זה נועד לאפשר לאזרח הפשוט להכנס לרגע אחד לנעלי הרשות המחוקקת ולקבוע מחדש את המסים במדינה
+    <br />
+    כאן תוכלו לשנות את הגודל של מס מסוים, לראות איך הוא משנה את מאזן הכנסות המדינה, להבין כיצד תצטרכו לשנות מסים אחרים
+    כדי לחפות על העדכון שלכם, ועוד!
+  </p>
+  <p>
+    נסו ללחוץ על שם המס כדי לעבור לשחק עם מס אחר, או ללחוץ "ביטול המס" או "התעלמות מהשינויים" על כל אחד מהמסים, גם אם
+    אתם משחקים עם מס אחר באותו רגע
+  </p>
+  <p>
+    בחלון למטה תוכלו לראות את ההשפעה של המשחק שלכם על המספרים
+  </p>
+</div>
+
+<div class="tax-selection">
+  @for (tax of SINGLE_TAXES; track tax.id) {
+    <div class="tax-btns">
+      <button class="tax-btn" [class.active]="current === tax.id" (click)="current = tax.id">
+        {{ tax.title }} <br />
+        <span class="tax-cng">({{ format(taxes[tax.id].diff) }}₪)</span>
+      </button>
+      <div>
+        <button class="status-btn" [class.active]="taxes[tax.id].status === 'cancel'" (click)="toggleStatus(tax.id, 'cancel')">
+          ביטול המס <br />
+          <span class="tax-cng">המס יוריד {{ format(taxes[tax.id].total) }}₪</span>
+        </button>
+        <button class="status-btn" [class.active]="taxes[tax.id].status === 'ignore'" (click)="toggleStatus(tax.id, 'ignore')">
+          התעלמות מהשינויים <br />
+          <span class="tax-cng">השינויים שנעשו במס לא ישפיעו על המאזן</span>
+        </button>
+      </div>
+    </div>
+  }
+</div>
+
+<div class="other-tax">
+  <button class="other-tax-btn" [class.active]="current === 'other'" (click)="current = 'other'">
+    אחר<br />
+    <span class="tax-cng">(סה"כ {{ format(taxes.other.diff) }}₪)</span>
+  </button>
+</div>
+
+<div class="tax-input">
+  <!-- All of them are kept, hidden, so that each keeps its rate -->
+  @for (tax of SINGLE_TAXES; track tax.id) {
+    <div [hidden]="current !== tax.id || taxes[tax.id].status !== 'none'">
+      <app-income-single-value-tax [taxType]="tax.id" [othersDiff]="othersDiff(tax.id)"
+        (changed)="changed(tax.id, $event)" (loaded)="taxes[tax.id].total = $event">
+      </app-income-single-value-tax>
+    </div>
+  }
+  <div [hidden]="current !== 'other'">
+    <p>נסה מס אחר :</p>
+    <app-income-joker-tax (changed)="changed('other', $event)"></app-income-joker-tax>
+  </div>
+</div>
+
+<div style="text-align: center">
+  <div class="tax-result">
+    <p>
+      הכנסות נוכחיות <br />
+      <span class="res-value">{{ format(totalIncome) }}</span>₪
+    </p>
+    <p>
+      הפרש <br />
+      <span class="res-value">{{ format(totalDiff()) }}</span>₪
+    </p>
+    <p>
+      הכנסות חדשות <br />
+      <span class="res-value">{{ format(totalIncome + totalDiff()) }}</span>₪
+    </p>
+  </div>
+</div>
+<div style="text-align: center;">
+  @if (year) {
+    <p>[הנתונים נכונים לשנת {{ year }}]</p>
+  }
+</div>
+
+<div class="extra-links-cover">
+  <h3 class="extra-links-title">אם מעניין אותכם ללמוד עוד על החלטות הממשלה והמדיניות הכלכלית שלה - אנו
+    ממליצים על גופי המחקר הבאים:</h3>
+  <div class="extra-links">
+    <div>
+      <a href="https://kohelet.org.il/">מכון קהלת</a>
+      מכון מחקר ומעשה עצמאי הפועל מירושלים להבטחת עתידה של ישראל כמדינת הלאום של העם היהודי, לחיזוק הדמוקרטיה הייצוגית,
+      הרחבת חירויות הפרט והעמקת עקרונות השוק החופשי.
+    </div>
+    <div class="middle-extra-link">
+      <a href="https://www.idi.org.il/tags/3948">המכון הישראלי לדמוקרטיה</a>
+      מוסד עצמאי א-מפלגתי, מחקרי ויישומי, הפועל בזירה הציבורית הישראלית בתחומי הממשל, הכלכלה והחברה. יעדיו הם חיזוק
+      התשתית הערכית והמוסדית של ישראל כמדינה יהודית ודמוקרטית, שיפור התפקוד של מבני הממשל והמשק, גיבוש דרכים להתמודדות
+      עם אתגרי הביטחון מתוך שמירה על הערכים הדמוקרטיים וטיפוח שותפות ומכנה משותף אזרחי בחברה הישראלית רבת הפנים.
+    </div>
+    <div>
+      <a href="https://adva.org/he/category/research-fields/budget-and-economy/">מרכז אדוה</a>
+      מכון מחקר המתמחה בניטור של מגמות חברתיות וכלכליות ובניתוח של המדיניות הממשלתית אל מול מגמות אלה. מרכז אדוה בוחן את
+      המגמות ואת המדיניות לפי אמות המידה של שוויון וצדק חברתי. מלאכת הניטור של מרכז אדוה נסמכת על מאגרי נתונים עשירים
+      ומגוונים, המאפשרים לעקוב אחר התפתחויות בתחום הפיתוח הכלכלי כמו גם בתחום השוויון החברתי.
+    </div>
+    <div>
+      <a href="https://www.arlozforum.org/about">פורום ארלוזרוב</a>
+      פורום ארלוזורוב הוא מכון מחקר לעיצוב מדיניות חברתית וכלכלית. הפורום הוקם בשנת 2020 על ידי הסתדרות העובדים החדשה כמכון עצמאי ומקצועי הפועל כמוסד ללא כוונות רווח.
+      מטרתו לסייע למקבלי ההחלטות בישראל, באמצעות מחקר וידע מתקדמים ומבוססי נתונים, בגיבוש אסטרטגיה ומדיניות כלכלית-חברתית, שתממש את זכותם של כל תושבי ישראל לתעסוקה הוגנת,
+      איכות חיים מכבדת ושוויון הזדמנויות. כל אלה תוך חתירה מתמדת לפיתוח כלכלה מתקדמת וחדשנית, שמצמצמת את הפערים הכלכליים והחברתיים ויוצרת צמיחה מכלילה ובת קיימא.
+    </div>
+  </div>
+</div>

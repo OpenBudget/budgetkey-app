@@ -1,0 +1,39 @@
+<div>
+  <input type="text" #query (keyup.enter)="search(query.value)" aria-label="חיפוש מס לפי שמו"/>
+  <div [hidden]="!fetching" class="loading-dots">
+    <div class="bounce-1"></div>
+    <div class="bounce-2"></div>
+    <div class="bounce-3"></div>
+  </div>
+  @if (searched && !fetching && !found.length) {
+    <div style="margin-top: 10px;">
+      <p>אין תוצאות</p>
+    </div>
+  }
+</div>
+
+@if (found.length) {
+  <div class="taxes">
+    @for (item of found; track item.code) {
+      <div class="option-tax">
+        <button class="option-tax-btn" [class.active]="isChosen(item)" (click)="add(item)">{{ item.title }}</button>
+      </div>
+    }
+  </div>
+}
+
+@for (tax of chosen; track tax.item.code) {
+  <div class="chosen-tax">
+    <span class="chosen-title">{{ tax.item.title }}</span>
+    <input type="number" min="0" max="200" placeholder="100%" [attr.aria-label]="tax.item.title + ' באחוזים'"
+           [(ngModel)]="tax.rate" (ngModelChange)="update()">
+    <input class="slider" type="range" min="0" max="200" [attr.aria-label]="tax.item.title"
+           [(ngModel)]="tax.rate" (ngModelChange)="update()">
+    <button class="x-btn" (click)="remove(tax)" aria-label="הסרה">x</button>
+    <p class="chosen-diff">{{ format(diff(tax)) }}₪</p>
+  </div>
+}
+
+<div [hidden]="!chosen.length">
+  <button class="reset-btn" (click)="reset()">אפס</button>
+</div>

@@ -1,0 +1,31 @@
+<div class="map-cover">
+  <div class="map" (mouseleave)="select(null)">
+    <svg [attr.viewBox]="'0 0 ' + WIDTH + ' ' + HEIGHT" role="img"
+         aria-label='מפת הרשויות, צבועה לפי הכנסות המדינה ממס הכנסה משכירים בכל אחת מהן'>
+      @for (city of cities(); track city.name + city.x) {
+        <path [attr.d]="city.path" [attr.fill]="city.fill"
+              [class.selected]="selected() === city"
+              (mouseenter)="select(city)" (click)="select(city)">
+          <title>{{ city.name }}</title>
+        </path>
+      }
+    </svg>
+    @if (selected(); as city) {
+      <div class="popup" [style.left.%]="city.x / WIDTH * 100" [style.top.%]="city.y / HEIGHT * 100" aria-live="polite">
+        <strong>{{ city.name }}</strong>
+        <span>סה"כ ההכנסות ממס הכנסה: {{ format(city.income) }}₪</span>
+      </div>
+    }
+  </div>
+  @if (maxIncome) {
+    <div class="legend" aria-hidden="true">
+      <span>₪0</span>
+      <div class="scale">
+        @for (color of legend; track $index) {
+          <span [style.background]="color"></span>
+        }
+      </div>
+      <span>{{ format(maxIncome) }}₪</span>
+    </div>
+  }
+</div>

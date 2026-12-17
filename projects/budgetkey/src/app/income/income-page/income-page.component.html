@@ -1,0 +1,32 @@
+<app-container [showHeader]="true" [showSearchBar]="false" [showLanguages]="true">
+    <div class='income-page'>
+        <div class='header'>
+            <h1 class='head'>{{ texts.title }}</h1>
+            <div class='para'>
+                <p>{{ texts.text }}</p>
+                <p>
+                    האתר הוא חלק מפרויקט <a class='highlight' routerLink='/'>"מפתח התקציב"</a> שמנגיש את כל המידע על תקציב
+                    המדינה ועל הוצאות הממשלה. אם אתם מחפשים משהו מסוים אז אתם מוזמנים להיכנס
+                    <a class='highlight' routerLink='/s' [queryParams]='{q: "", dd: "all"}'>לחיפוש</a>, אם אחרת - יאללה תתחילו לגלול.
+                </p>
+            </div>
+            @if (year && totalAmount) {
+                <app-income-summary [amount]='totalAmount' [year]='year'></app-income-summary>
+            }
+            @if (translated) {
+                <div class='category-visualizations'>
+                    @for (category of categories; track category.name) {
+                        <category-visualization [category]='category' kind='func' missingExplanation=''></category-visualization>
+                    }
+                </div>
+            }
+        </div>
+        <div class='para explanation'>
+            ניתן לראות בגרפים למעלה חלוקה גסה של הכנסות תקציב המדינה. אם תרצו תמשיכו לגלול ותגיעו למספר סוגיות אשר
+            מאפשרות לכם להבין יותר לעומק את הכנסות תקציב המדינה.
+        </div>
+        <div class='footer'>
+            <app-income-tabs [deficitFunding]='deficitFunding'></app-income-tabs>
+        </div>
+    </div>
+</app-container>

@@ -1,0 +1,44 @@
+.nav-bar-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.nav-bar {
+  width: 80vw;
+  display: flex;
+  flex-direction: row;
+  justify-content: stretch;
+
+  @media (max-width: 800px) {
+    width: 100%;
+  }
+}
+
+.nav-option {
+  flex: 1 1 0;
+  margin: 0;
+  text-align: center;
+  cursor: pointer;
+  color: lightgray;
+  transition: 0.3s;
+
+  &:nth-child(2) {
+    border: solid lightgray;
+    border-width: 0 2px;
+  }
+}
+
+.selected-nav-option {
+  color: #ff6666;
+}
+
+.page {
+  position: relative;
+  margin-top: 2rem;
+  min-height: 100vh;
+  width: 100%;
+}
