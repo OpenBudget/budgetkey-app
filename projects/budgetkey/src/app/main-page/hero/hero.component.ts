@@ -9,7 +9,7 @@ import { __T as __ } from '../main-page.component';
 import { sum as d3Sum, max as d3Max } from 'd3-array';
 import { easeExpOut, easePolyInOut } from 'd3-ease';
 import { bubbles } from '../bubbles';
-import { animationFrameScheduler, debounceTime, fromEvent } from 'rxjs';
+import { animationFrameScheduler, auditTime, fromEvent } from 'rxjs';
 import { WindowService } from '../../common-components/window.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { PlatformService } from '../../common-components/platform.service';
@@ -801,7 +801,9 @@ export class HeroComponent implements AfterViewInit {
       if (el) {
         fromEvent(el, 'scroll').pipe(
           untilDestroyed(this),
-          debounceTime(16, animationFrameScheduler),
+          // Once a frame, with the latest position. (A debounce only fired once scrolling paused, as scroll events
+          // come more often than its 16ms on most screens, so the bubbles came in bunches)
+          auditTime(0, animationFrameScheduler),
         ).subscribe((event: Event) => {
           const el = this.heroElement.nativeElement;
           const rect = el.getBoundingClientRect();
