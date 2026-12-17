@@ -380,7 +380,7 @@
     ],
     "siteLogo": "govbuy.svg",
     "siteName": "مشتريات مفتوحة",
-    "siteUrl": "https://next.obudget.org/govbuy/",
+    "siteUrl": "/govbuy?theme=govbuy",
     "themeId": "govbuy"
   }
 }

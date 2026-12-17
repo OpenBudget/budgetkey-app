@@ -5,7 +5,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { GlobalSettingsService } from '../../common-components/global-settings.service';
 import { SeoService } from '../../common-components/seo.service';
 import { SearchBarType } from '../../common-components/components/searchbar/bk-search-bar.component';
-import { loadSocialmapFont } from '../socialmap-utils';
+import { loadMiriamLibreFont } from '../../common-components/fonts';
 
 const DESCRIPTION = 'עמותה או חל"צ? חפשו ומצאו במרוכז את ההזדמנויות הממשלתיות הרלוונטיות לכם - ' +
   'קולות קוראים לתמיכות, מבחני תמיכות ומכרזים פתוחים, וקבלו עדכונים על הזדמנויות חדשות.';
@@ -35,7 +35,7 @@ export class HakolKorePageComponent implements OnInit {
               @Inject(DOCUMENT) private document: Document) {}
 
   ngOnInit() {
-    loadSocialmapFont(this.document);
+    loadMiriamLibreFont(this.document);
     this.globalSettings.ready.pipe(untilDestroyed(this)).subscribe(() => {
       this.seo.setSeo(this.globalSettings.siteName + ' - הקול קורה', 'https://next.obudget.org/socialmap/hakol-kore');
       this.seo.setDescription(DESCRIPTION);

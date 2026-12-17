@@ -1,7 +1,7 @@
 {
   "BUDGETKEY_NG2_COMPONENTS_THEME": {
     "themeId": "govbuy",
-    "siteUrl": "https://next.obudget.org/govbuy/",
+    "siteUrl": "/govbuy?theme=govbuy",
     "siteLogo": "govbuy.svg",
     "siteName": "רכש פתוח",
     "searchBarConfig": [

@@ -715,7 +715,7 @@ export const DEFAULT_THEME: any={
       "title": "המפה החברתית"
     },
     {
-      "href": "https://next.obudget.org/govbuy/",
+      "href": "/govbuy?theme=govbuy",
       "title": "רכש פתוח"
     }
   ]

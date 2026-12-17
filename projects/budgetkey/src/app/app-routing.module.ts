@@ -12,6 +12,7 @@ const routes: Routes = [
   { path: 'comptroller', loadChildren: () => import('./comptroller/comptroller.module').then(m => m.ComptrollerModule) },
   { path: 'dashboards', loadChildren: () => import('./dashboards/dashboards.module').then(m => m.DashboardsModule) },
   { path: 'socialmap', loadChildren: () => import('./socialmap/socialmap.module').then(m => m.SocialmapModule) },
+  { path: 'govbuy', loadChildren: () => import('./govbuy/govbuy.module').then(m => m.GovbuyModule) },
   { path: 'not-found', component: PageNotFoundComponent },
   { path: '**', pathMatch: 'full', component: PageNotFoundComponent },
 ];
