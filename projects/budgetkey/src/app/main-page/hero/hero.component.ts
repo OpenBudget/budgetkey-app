@@ -4,7 +4,7 @@ import {
   MushonkeyComponent
 } from 'mushonkey';
 
-import { __T as __ } from '../main-page.component';
+import { __T as __ } from '../../common-components/main-page-translations';
 
 import { sum as d3Sum, max as d3Max } from 'd3-array';
 import { easeExpOut, easePolyInOut } from 'd3-ease';

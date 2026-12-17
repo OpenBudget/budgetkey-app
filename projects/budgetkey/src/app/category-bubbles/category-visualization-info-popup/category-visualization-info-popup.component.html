@@ -5,7 +5,7 @@
       <span>{{ formatAmount(bubble.value) }} ₪</span>
       <span>( {{ formatPercents(bubble.percent) }} )</span>
     </div>
-    <div class="contents" *ngIf="currentTab == 0" [innerHtml]="__(bubble.explanation)">
+    <div class="contents" *ngIf="currentTab == 0 && bubble.explanation" [innerHtml]="__(bubble.explanation)">
     </div>
     <div class="contents" *ngIf="currentTab == 1">
     </div>

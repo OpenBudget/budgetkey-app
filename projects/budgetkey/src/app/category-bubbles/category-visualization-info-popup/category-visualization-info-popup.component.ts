@@ -1,6 +1,6 @@
 import { Component, Input} from '@angular/core';
-import { UtilsService } from '../utils.service';
-import { __T } from '../main-page.component';
+import { formatNumber } from '../format-number';
+import { __T } from '../../common-components/main-page-translations';
 
 
 @Component({
@@ -17,14 +17,12 @@ export class CategoryVisualizationInfoPopupComponent {
   currentTab: any = 0;
   __ = __T;
 
-  constructor(private utils: UtilsService) {}
-
   formatPercents(value: number): string {
-    return this.utils.formatNumber(value, 1) + '%';
+    return formatNumber(value, 1) + '%';
   }
 
   formatAmount(value: number): string {
-    return this.utils.formatNumber(value, 2);
+    return formatNumber(value, 2);
   }
 }
 

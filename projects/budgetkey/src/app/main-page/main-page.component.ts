@@ -6,17 +6,7 @@ import { switchMap } from 'rxjs';
 import { PlatformService } from '../common-components/platform.service';
 import { Router } from '@angular/router';
 import { SeoService } from '../common-components/seo.service';
-
-
-const _TRANSLATIONS: any = {};
-
-export function __T(content: string) {
-  const ret = _TRANSLATIONS[content];
-  if (!ret) {
-    return content;
-  }
-  return ret;
-}
+import { __T, loadMainPageTranslations } from '../common-components/main-page-translations';
 
 @Component({
     selector: 'app-main-page',
@@ -50,9 +40,8 @@ export class MainPageComponent implements OnInit, OnDestroy {
     this.proposalAmount = bubbles.proposalAmount || 0;
     this.prevProposalAmount = bubbles.prevProposalAmount;
     globalSettings.ready.pipe(
-      switchMap(() => this.ps.cachedRequest(`translations.${globalSettings.lang}`, http.get(ps.BASE + `/assets/themes/main_page.translations.${globalSettings.lang}.json`)))
-    ).subscribe((translations: any) => {
-      Object.assign(_TRANSLATIONS, translations);
+      switchMap(() => loadMainPageTranslations(globalSettings, http, ps))
+    ).subscribe(() => {
       this.hebrew = globalSettings.lang === 'he';
       this.translationsLoaded = true;
     });

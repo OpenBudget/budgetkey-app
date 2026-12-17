@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { UtilsService } from '../utils.service';
-import { CATEGORIES_THEMES } from '../constants';
-import { __T } from '../main-page.component';
+import { CATEGORIES_THEMES } from '../category-themes';
+import { formatNumber } from '../format-number';
+import { __T } from '../../common-components/main-page-translations';
 
 import { select as d3Select, Selection } from 'd3-selection';
 import { pack as d3Pack, hierarchy as d3Hierarchy } from 'd3-hierarchy';
@@ -21,6 +21,8 @@ type SelectionType<T extends Element> = Selection<T, unknown, any, undefined>;
 export class CategoryVisualizationComponent implements OnInit, AfterViewInit {
   @Input() category: any;
   @Input() kind: any;
+  // Shown in a bubble's popup when it has no explanation
+  @Input() missingExplanation = 'אין מידע';
 
   @ViewChild('container') svg: ElementRef;
 
@@ -31,14 +33,14 @@ export class CategoryVisualizationComponent implements OnInit, AfterViewInit {
   scale: number;
 
   formatPercents(value: number): string {
-    return this.utils.formatNumber(value, 1) + '%';
+    return formatNumber(value, 1) + '%';
   }
 
   formatAmount(value: number): string {
-    return this.utils.formatNumber(value / 1000000000, 2) + ' ' + __T('מיליארד') + ' ₪';
+    return formatNumber(value / 1000000000, 2) + ' ' + __T('מיליארד') + ' ₪';
   }
 
-  constructor(private utils: UtilsService, private el: ElementRef, private ps: PlatformService) {}
+  constructor(private el: ElementRef, private ps: PlatformService) {}
 
   private createContainer(svg: SelectionType<HTMLElement>, diameter_w: number, diameter_h: number) {
     return svg.append('g')
@@ -128,12 +130,12 @@ export class CategoryVisualizationComponent implements OnInit, AfterViewInit {
         const words = __T((<any>datum.data).name).split(/\s+/);
         let current: string[] = [];
         while (words.length > 0) {
-          let word = words.shift();
+          let word = words.shift() as string;
           current.push(word);
           tempText.text(current.join(' '));
           if (tempTextNode.getComputedTextLength() > maxWidth) {
             if (current.length > 1) {
-              word = current.pop();
+              word = current.pop() as string;
               fragments.push(current.join(' '));
               current = [word];
             } else {
@@ -256,7 +258,7 @@ export class CategoryVisualizationComponent implements OnInit, AfterViewInit {
         const selfBounds = (event.currentTarget as HTMLElement).getBoundingClientRect();
         const parentBounds = this.el.nativeElement.getBoundingClientRect();
 
-        let explanation = 'אין מידע';
+        let explanation = this.missingExplanation;
         if ((<any>datum.data).explanation) {
           explanation = (<any>datum.data).explanation +
             '<br/><small>מקור:' +
@@ -273,7 +275,10 @@ export class CategoryVisualizationComponent implements OnInit, AfterViewInit {
         };
       })
       .on('click', function (event: Event, datum: any) {
-        window.location.href = datum.data.href;
+        // The rest of the items, added up, go nowhere
+        if (datum.data.href) {
+          window.location.href = datum.data.href;
+        }
       })
       .on('mouseout', () => {
         this.currentBubble = null;
