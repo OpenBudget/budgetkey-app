@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { catchError, map, of } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { __T as __ } from '../main-page.component';
+import { __T as __ } from '../../common-components/main-page-translations';
 
 interface Analysis {
   doc_id: string;

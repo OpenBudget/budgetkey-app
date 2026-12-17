@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Input } from '@angular/core';
 import { UtilsService } from '../utils.service';
-import { __T } from '../main-page.component';
+import { __T } from '../../common-components/main-page-translations';
 
 @Component({
     selector: 'main-page-summary',

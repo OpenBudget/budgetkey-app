@@ -7,7 +7,8 @@ import { GlobalSettingsService } from '../../common-components/global-settings.s
 import { PlatformService } from '../../common-components/platform.service';
 import { SeoService } from '../../common-components/seo.service';
 import { SocialmapApiService, SocialmapData } from '../socialmap-api.service';
-import { ACTIVE_ORG_TOOLTIP, SocialmapTab, loadSocialmapFont } from '../socialmap-utils';
+import { ACTIVE_ORG_TOOLTIP, SocialmapTab } from '../socialmap-utils';
+import { loadMiriamLibreFont } from '../../common-components/fonts';
 
 const BACKGROUNDS = [
   {
@@ -61,7 +62,7 @@ export class SocialmapPageComponent implements OnInit {
               private location: Location, @Inject(DOCUMENT) private document: Document) {}
 
   ngOnInit() {
-    loadSocialmapFont(this.document);
+    loadMiriamLibreFont(this.document);
     this.initialQuery = this.route.snapshot.queryParamMap.get('q') || '';
     this.globalSettings.ready.pipe(untilDestroyed(this)).subscribe(() => {
       this.seo.setSeo(this.globalSettings.siteName, 'https://next.obudget.org/socialmap');

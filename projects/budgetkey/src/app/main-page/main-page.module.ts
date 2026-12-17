@@ -6,8 +6,7 @@ import { CommonComponentsModule } from '../common-components/common-components.m
 import { SpeechBubbleComponent } from './speech-bubble/speech-bubble.component';
 import { MainPageSummaryComponent } from './main-page-summary/main-page-summary.component';
 import { HeroComponent } from './hero/hero.component';
-import { CategoryVisualizationComponent } from './category-visualization/category-visualization.component';
-import { CategoryVisualizationInfoPopupComponent } from './category-visualization-info-popup/category-visualization-info-popup.component';
+import { CategoryBubblesModule } from '../category-bubbles/category-bubbles.module';
 import { AnalysisShowcaseComponent } from './analysis-showcase/analysis-showcase.component';
 import { MushonkeyModule } from 'mushonkey';
 import {} from '@angular/common/http';
@@ -22,8 +21,6 @@ import { ListComponentsModule } from '../list-components/list-components.module'
     SpeechBubbleComponent,
     MainPageSummaryComponent,
     HeroComponent,
-    CategoryVisualizationComponent,
-    CategoryVisualizationInfoPopupComponent,
     AnalysisShowcaseComponent
   ],
   imports: [
@@ -32,6 +29,7 @@ import { ListComponentsModule } from '../list-components/list-components.module'
     ListComponentsModule,
     MainPageRoutingModule,
     MushonkeyModule,
+    CategoryBubblesModule,
   ],
   providers: [
     UtilsService

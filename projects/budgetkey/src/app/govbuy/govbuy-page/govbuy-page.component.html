@@ -1,0 +1,61 @@
+<app-container [showHeader]="true" [showSearchBar]="false">
+    <section class='hero' #hero>
+        <div class='hero-content'>
+            @if (summary; as s) {
+                <h1>
+                    ב-{{ s.year }} רכשה המדינה סחורות ושירותים ביותר מ-{{ billions(s.total_amount) | number }} מיליארד ₪.<br/>
+                    פעולות הרכש כללו {{ s.num_central | number }}
+                    <span class='term' [bkTooltip]='CONTENT.tooltips.central'>מכרזים מרכזיים</span>
+                    של מנהל הרכש ו-{{ s.num_office | number }}
+                    <span class='term' [bkTooltip]='CONTENT.tooltips.office'>מכרזים משרדיים</span>
+                    של {{ s.num_office_publishers | number }} משרדים.
+                    בנוסף, אושרו {{ s.num_exemptions | number }} פעולות רכש
+                    <span class='term' [bkTooltip]='CONTENT.tooltips.exemptions'>בפטור ממכרז</span>
+                    בשנה זו.
+                </h1>
+            } @else {
+                <h1>כל המידע על הרכש הממשלתי: מכרזים, פטורים ממכרז והתקשרויות</h1>
+            }
+            @if (themeReady()) {
+                <app-bk-search-bar class='search'
+                    [allowSubscribe]='true'
+                    (submit)='search($event)'
+                ></app-bk-search-bar>
+            }
+        </div>
+        <div class='audiences'>
+            <img src='assets/govbuy/partnership.svg' alt=''/>
+            <div class='audience-tabs' role='tablist'>
+                <button role='tab' [class.active]='audience === "supplier"' [attr.aria-selected]='audience === "supplier"'
+                        (click)='audience = "supplier"'>אני רוצה לעבוד עם הממשלה כספק</button>
+                <button role='tab' [class.active]='audience === "gov"' [attr.aria-selected]='audience === "gov"'
+                        (click)='audience = "gov"'>אני בממשלה, עם מי כדאי לי לעבוד?</button>
+            </div>
+        </div>
+    </section>
+    <section class='cards' role='tabpanel'>
+        @for (row of CONTENT.cards[audience]; track row.title) {
+            <div class='card-row'>
+                <h2>{{ row.title }}</h2>
+                <div class='card-row-cards'>
+                    @for (card of row.cards; track card.title) {
+                        <div class='card'>
+                            <div class='card-icon' aria-hidden='true'>
+                                <img src='assets/govbuy/hexagon.svg' alt=''/>
+                                <img class='internal' [src]='"assets/govbuy/" + card.icon + ".svg"' alt=''/>
+                            </div>
+                            <h3 class='card-title'>{{ card.title }}</h3>
+                            <p class='card-text'>{{ card.text }}</p>
+                            <button class='card-action' (click)='action(card.action.target)'>{{ card.action.text }}</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+    @if (modal) {
+        <app-modal [title]='modal.title' (close)='modal = null'>
+            <div class='govbuy-modal' [innerHtml]='modal.text'></div>
+        </app-modal>
+    }
+</app-container>

@@ -1,0 +1,48 @@
+<div class="cover">
+  <div class="top">הכנסות מיסים לפי תעשיות</div>
+
+  <div class="para">
+    החלוקה הבאה מציגה את ההכנסה של המדינה ממיסים מענפים שונים במשק [{{ industryYear }}], החלוקה כוללת את מס ההכנסה המשולם ע"י החברות
+    (מס חברות), המע"מ
+    המשולם ע"י החברות ומס ההכנסה המשולם ע"י שכירים העובדים בענף [חלקי].
+  </div>
+  <small>[המידע אינו כולל עצמאים]</small>
+
+  <div class="industries">
+    @for (industry of industries; track industry.name) {
+      <div class="industry">
+        <p [style.font-size.rem]="industry.size * 1.2" class="industry-caption">
+          {{ industry.name }}
+        </p>
+        <p [style.font-size.rem]="industry.size">
+          {{ format(industry.taxSum) }}₪
+        </p>
+      </div>
+    }
+  </div>
+
+  <div class="para" style="text-align: center; margin-bottom: 6rem;"> [המידע מ- {{ industryYear }}]</div>
+
+
+  <div class="big-header">פילוח גאוגרפי</div>
+  <div class="para" style="text-align: center;">המפה הבאה מציגה את הכנסות המדינה ממסי הכנסה משכירים מפולחות על פי רשויות
+  </div>
+  <div class="para" style="text-align: center;">[נסו ללחוץ על רשויות כדי לגלות כמה מסי הכנסה הם משלמות]</div>
+  <app-income-cities-map></app-income-cities-map>
+  <div class="para" style="text-align: center;">[מידע מ - {{ mapYear }}]</div>
+
+  <div class="para">
+    <div class="big-header" style="text-align:center">
+      מעניין אותכם פילוחים וסטטיסטיקות?
+    </div>
+    <div class="para" style="text-align:center; margin-bottom: 5rem;">
+      אנו ממליצים לכם לבקר באתר של
+      <a class="highlight" href="https://www.cbs.gov.il/he/Pages/default.aspx">
+        הלשכה המרכזית לסטטיסטיקה
+      </a>
+      (או בקיצור הלמ"ס) - הלשכה, בין השאר, מפרסמת מחקרים סטטיסטים בנוגע
+      לאוכלוסייה ולפעילויותיה בתחומי החברה, המסחר והתעשייה, הכלכלה ובתחומים
+      נוספים
+    </div>
+  </div>
+</div>

@@ -1,0 +1,175 @@
+.tax-selection {
+  text-align: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+
+  div.tax-btns {
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+    width: 25vw;
+    margin: 0px 10px;
+    padding-bottom: 20px;
+
+
+    border-radius: 25px;
+    border-style: solid;
+    border-color: #ff5a5f;
+
+    button {
+      background-color: inherit;
+      border: none;
+      outline: none;
+      cursor: pointer;
+    }
+
+    button.tax-btn {
+      transition: 0.3s;
+      padding: 20px 30px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    button.active {
+      color: #ff5a5f;
+    }
+
+    .tax-cng {
+      opacity: 75%;
+      font-size: 15px;
+      font-weight: normal;
+    }
+
+    .status-btn {
+      font-size: 16px;
+    }
+  }
+
+  div.other {
+    width: 10vw;
+    height: 100%;
+  }
+}
+
+.other-tax {
+  text-align: center;
+  justify-content: center;
+  margin: auto;
+  margin-top: 20px;
+  width: 78vw;
+
+  button {
+    background-color: inherit;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+    padding: 20px 30px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  button.active {
+    color: #ff5a5f;
+  }
+
+  .tax-cng {
+    opacity: 75%;
+    font-size: 15px;
+    font-weight: normal;
+  }
+
+
+  border-radius: 25px;
+  border-style: solid;
+  border-color: #ff5a5f;
+
+}
+
+.title {
+  font-size: 18px;
+  color: #ff5a5f;
+}
+
+.tax-input {
+  text-align: center;
+  margin: 20px;
+  font-size: 15px;
+
+  p {
+    display: inline-block;
+    margin: 0 10%;
+  }
+}
+
+.tax-result {
+  text-align: center;
+  margin: 20px;
+  padding: 20px;
+  display: inline-flex;
+  flex-flow: row wrap;
+  justify-content: space-around;
+  gap: 10px 20px;
+  width: 50%;
+  font-size: 15px;
+
+  border-radius: 25px;
+  border-style: solid;
+  border-color: #ff5a5f;
+
+  @media screen and (max-width: 800px) {
+    width: 90%;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .res-value {
+    font-size: 17px;
+    font-weight: bold;
+  }
+}
+
+.extra-links-cover {
+  width: 80vw;
+  margin-right: auto;
+  margin-left: auto;
+  margin-top: 5rem;
+  margin-bottom: 3rem;
+}
+
+.extra-links {
+  display: flex;
+  align-items: stretch;
+  flex-flow: column;
+  width: 100%;
+  padding: 0 3rem;
+
+  div {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    font-size: 1.8rem;
+    flex: 1 0 auto;
+    min-width: 200px;
+    &:not(:last-child) {
+      border-bottom: solid 2px #ff5a5f;
+    }
+    padding: 3rem 0;
+  }
+
+  div a {
+    color: #ff5a5f;
+    font-size: 1.8rem;
+  }
+}
+
+
+.extra-links-title {
+  text-align: center;
+  color: #ff5a5f;
+}

@@ -18,15 +18,3 @@ export function districtReportPath(district: string) {
 }
 
 export const MORE_FIELDS_QUERY = {dd: 'field-of-activity-reports', q: 'ארגונים הפעילים בתחום'};
-
-// The pages' display typeface, used only here
-export function loadSocialmapFont(document: Document) {
-  const id = 'font-miriam-libre';
-  if (!document.getElementById(id)) {
-    const link = document.createElement('link');
-    link.id = id;
-    link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Miriam+Libre:wght@400;700&display=swap';
-    document.head.appendChild(link);
-  }
-}

@@ -1,0 +1,32 @@
+<div>
+  <p>
+    שיעור המס הנוכחי: {{ tax.currentRate }} {{ tax.units }}
+    <small>(נכון לשנת {{ tax.rateYear }})</small>
+  </p>
+  <input [(ngModel)]="newRate" (ngModelChange)="rateChanged()" type="number" min="0"
+         placeholder="שיעור המס החדש" aria-label="שיעור המס החדש"/>
+
+  <div>
+    <br />
+    <p>
+      {{ tax.demoText }}
+      <input [(ngModel)]="demoValue" type="number" min="0" [placeholder]="tax.demoPlaceholder" [attr.aria-label]="tax.demoUnits"/>
+      {{ tax.demoUnits }}
+    </p>
+    @if (newRate) {
+      <p>
+        {{ tax.demoResultText }}
+        {{ newRate > tax.currentRate ? "יעלה ב" : "ירד ב" }}
+        {{ format(abs(demoValue * (tax.currentRate - newRate) / tax.normalizer)) }}₪
+      </p>
+    }
+    <div class="balance">
+      <button (click)="balanceOut()">הבא לאיזון</button>
+      <br/>
+      (לחיצה על כפתור זה תערוך את שיעור המס הנוכחי כדי להביא את ההפרש המשוקלל כאן למטה ל-0)
+      @if (!enoughToBalance) {
+        <p>{{ tax.title }} לא מספיק כדי לאזן</p>
+      }
+    </div>
+  </div>
+</div>

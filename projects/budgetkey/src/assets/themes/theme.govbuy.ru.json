@@ -380,7 +380,7 @@
     ],
     "siteLogo": "govbuy.svg",
     "siteName": "רכש פתוח",
-    "siteUrl": "https://next.obudget.org/govbuy/",
+    "siteUrl": "/govbuy?theme=govbuy",
     "themeId": "govbuy"
   }
 }

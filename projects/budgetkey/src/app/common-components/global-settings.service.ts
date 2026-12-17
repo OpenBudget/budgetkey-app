@@ -10,6 +10,7 @@ import { DEFAULT_THEME } from './theme.budgetkey.he';
 const BUILT_IN_THEMES: {[key: string]: () => Promise<any>} = {
   'budgetkey.he': () => import('../../assets/themes/theme.budgetkey.he.json'),
   'socialmap.he': () => import('../../assets/themes/theme.socialmap.he.json'),
+  'govbuy.he': () => import('../../assets/themes/theme.govbuy.he.json'),
 };
 
 @Injectable()
@@ -59,7 +60,7 @@ export class GlobalSettingsService {
   }
 
   // On the server the default theme (and the theme of pages that have one of their own, like
-  // /socialmap) comes from the build, not over HTTP: when the pages are
+  // /socialmap and /govbuy) comes from the build, not over HTTP: when the pages are
   // prerendered at build time there's no server to fetch it from, and a page without its theme
   // renders empty, with the site's generic title and share tags. The browser never loads this chunk.
   // Unlike an HTTP request, the import isn't something the server waits for on its own, so it's

@@ -1,0 +1,19 @@
+<div class="nav-bar-container">
+  <div class="nav-bar" role="tablist">
+    @for (tab of TABS; track tab.id) {
+      <h2 class="nav-option" role="tab" tabindex="0"
+          [class.selected-nav-option]="selected === tab.id" [attr.aria-selected]="selected === tab.id"
+          (click)="selected = tab.id" (keydown.enter)="selected = tab.id">
+        {{ tab.title }}
+      </h2>
+    }
+  </div>
+
+  <div class="page" role="tabpanel">
+    @switch (selected) {
+      @case ('topics') { <app-income-topics-tab [deficitFunding]="deficitFunding"></app-income-topics-tab> }
+      @case ('breakdowns') { <app-income-breakdowns-tab></app-income-breakdowns-tab> }
+      @case ('game') { <app-income-tax-game></app-income-tax-game> }
+    }
+  </div>
+</div>
